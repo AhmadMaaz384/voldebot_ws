@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <link name='cam_frame'>
+        <visual name='visual'>
+            <geometry>
+                <box size = '0.015 0.1 0.07'/>
+            </geometry>
+        </visual>
+        <collision name='collision'>
+            <geometry>
+                <box size = '0.015 0.1 0.07'/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name='cam_frame_joint' type="fixed">
+        <parent link = 'chassis'/>
+        <child link = 'cam_frame'/>
+        <origin xyz="0.7575 0 0.0" rpy="0 0 0"/>
+    </joint>
+
+    <link name='cam_lens'>
+        <visual name='visual'>
+            <geometry>
+                <cylinder radius = '0.03' length = '0.001'/>
+            </geometry>
+        </visual>
+        <collision name='collision'>
+            <geometry>
+                <cylinder radius = '0.03' length = '0.001'/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name='cam_lens_joint' type="fixed">
+        <parent link = 'cam_frame'/>
+        <child link = 'cam_lens'/>
+        <origin xyz="0.008 0.0 0.0" rpy="0 1.5707 0"/>
+    </joint>
+
+    <link name='eye'>
+        <visual name='visual'>
+            <geometry>
+                <cylinder radius = '0.012' length = '0.001'/>
+            </geometry>
+        </visual>
+        <collision name='collision'>
+            <geometry>
+                <cylinder radius = '0.012' length = '0.001'/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name='eye_joint' type="fixed">
+        <parent link = 'cam_lens'/>
+        <child link = 'eye'/>
+        <origin xyz="0 0 0.001" rpy="0 0 0"/>
+    </joint>
+</robot>

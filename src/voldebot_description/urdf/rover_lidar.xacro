@@ -1,0 +1,59 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <link name='lidar_base'>
+        <visual name='visual'>
+            <geometry>
+                <cylinder radius = '0.1' length = '0.1'/>
+            </geometry>
+        </visual>
+        <collision name='collision'>
+            <geometry>
+                <cylinder radius = '0.1' length = '0.1'/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name='lidar_base_joint' type="fixed">
+        <parent link = 'chassis'/>
+        <child link = 'lidar_base'/>
+        <origin xyz="0.375 0.0 0.2" rpy="0 0 0"/>
+    </joint>
+
+    <link name='SF40'>
+        <collision name='collision'>
+            <geometry>
+                <cylinder radius = '0.1' length = '0.05'/>
+            </geometry>
+        </collision>
+        <visual name='visual'>
+            <geometry>
+                <cylinder radius = '0.1' length = '0.05'/>
+            </geometry>
+        </visual>
+    </link>
+
+    <joint name='lidar_joint' type="fixed">
+        <parent link = 'lidar_base'/>
+        <child link = 'SF40'/>
+        <origin xyz="0 0 0.075" rpy="0 0 0"/>
+    </joint>
+
+    <link name='lidar_top'>
+        <visual name='visual'>
+            <geometry>
+                <cylinder radius = '0.1' length = '0.07'/>
+            </geometry>
+        </visual>
+        <collision name='collision'>
+            <geometry>
+                <cylinder radius = '0.1' length = '0.07'/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name='lidar_top_joint' type="fixed">
+        <parent link ='SF40'/>
+        <child link = 'lidar_top'/>
+        <origin xyz="0 0 0.06" rpy="0 0 0"/>
+    </joint>
+</robot>

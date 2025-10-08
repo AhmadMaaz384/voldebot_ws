@@ -1,0 +1,316 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+    <gazebo reference='chassis'>
+        <visual name='visual'>
+            <ambient>0 0 1 1</ambient>
+            <diffuse>0 0 1 1</diffuse>
+            <specular>0 0 1 1</specular>
+        </visual>
+    </gazebo>
+
+    <gazebo reference='left_wheel_back'>
+        <visual>
+            <material>
+                <ambient>0.2 0.2 0.2 1</ambient>
+                <diffuse>0.2 0.2 0.2 1</diffuse>
+                <specular>0.2 0.2 0.2 1</specular>
+            </material>
+        </visual>
+        <surface>
+            <friction>
+                <ode>
+                    <mu>1</mu>
+                    <mu2>1</mu2>
+                    <slip1>0.035</slip1>
+                    <slip2>0</slip2>
+                </ode>
+            </friction>
+            <contact>
+                <ode>
+                    <kp>1000000.0</kp>
+                    <kd>1.0</kd>
+                </ode>
+            </contact>
+        </surface>
+    </gazebo>
+
+    <gazebo reference='right_wheel_back'>
+        <visual>
+            <material>
+                <ambient>0.2 0.2 0.2 1</ambient>
+                <diffuse>0.2 0.2 0.2 1</diffuse>
+                <specular>0.2 0.2 0.2 1</specular>
+            </material>
+        </visual>
+        <surface>
+            <friction>
+                <ode>
+                    <mu>1</mu>
+                    <mu2>1</mu2>
+                    <slip1>0.035</slip1>
+                    <slip2>0</slip2>
+                </ode>
+            </friction>
+            <contact>
+                <ode>
+                    <kp>1000000.0</kp>
+                    <kd>1.0</kd>
+                </ode>
+            </contact>
+        </surface>
+    </gazebo>
+
+    <gazebo reference='left_wheel_front'>
+        <visual>
+            <material>
+                <ambient>0.2 0.2 0.2 1</ambient>
+                <diffuse>0.2 0.2 0.2 1</diffuse>
+                <specular>0.2 0.2 0.2 1</specular>
+            </material>
+        </visual>
+        <friction>
+            <mu1>0.001</mu1>
+            <mu2>0.001</mu2>
+        </friction>
+    </gazebo>
+
+    <gazebo reference='right_wheel_front'>
+        <visual>
+            <material>
+                <ambient>0.2 0.2 0.2 1</ambient>
+                <diffuse>0.2 0.2 0.2 1</diffuse>
+                <specular>0.2 0.2 0.2 1</specular>
+            </material>
+        </visual>
+        <friction>
+            <mu1>0.001</mu1>
+            <mu2>0.001</mu2>
+        </friction>
+    </gazebo>
+
+    <gazebo reference='right_wheel_back_joint'>
+        <limit effort="12.656" velocity="8.796"/>
+        <dynamics damping="0.01"/>
+        <transmission>
+            <type>transmission_interface/SimpleTransmission</type>
+            <joint name="right_wheel_back_joint">
+                <hardwareInterface>effort</hardwareInterface>
+            </joint>
+            <actuator name="right_wheel_back_joint">
+                <hardwareInterface>effort</hardwareInterface>
+                <mechanicalReduction>1</mechanicalReduction>
+            </actuator>
+        </transmission>
+    </gazebo>
+
+    <gazebo reference='left_wheel_back_joint'>
+        <limit effort="12.656" velocity="8.796"/>
+        <dynamics damping="0.01"/>
+        <transmission>
+            <type>transmission_interface/SimpleTransmission</type>
+            <joint name="left_wheel_back_joint">
+                <hardwareInterface>effort</hardwareInterface>
+            </joint>
+            <actuator name="left_wheel_back_motor">
+                <hardwareInterface>effort</hardwareInterface>
+                <mechanicalReduction>1</mechanicalReduction>
+            </actuator>
+        </transmission>
+    </gazebo>
+
+    <gazebo reference='controller'>
+        <visual>
+            <material>
+                <ambient>1.0 1.0 1.0 1</ambient>
+                <diffuse>1.0 1.0 1.0 1</diffuse>
+                <specular>1.0 1.0 1.0 1</specular>
+                <emissive>0.4 0.4 0.4 1</emissive>
+            </material>
+        </visual>
+        <sensor name="gps" type="navsat">
+            <always_on>1</always_on>
+            <update_rate>50</update_rate>
+            <topic>xacro/rover/navsat</topic>
+        </sensor>
+        <sensor name="imu_sensor" type="imu">
+            <always_on>1</always_on>
+            <update_rate>50</update_rate>
+            <visualize>true</visualize>
+            <topic>/xacro/rover/imu</topic>
+        </sensor>
+    </gazebo>
+
+    <gazebo reference='cam_frame'>
+        <visual>
+            <material>
+                <ambient>1.0 1.0 1.0 1</ambient>
+                <diffuse>1.0 1.0 1.0 1</diffuse>
+                <specular>1.0 1.0 1.0 1</specular>
+                <emissive>0.4 0.4 0.4 1</emissive>
+            </material>
+        </visual>
+    </gazebo>
+
+    <gazebo reference='cam_lens'>
+        <visual>
+            <material>
+                <ambient>0.0 0.0 1.0 0.8</ambient>
+                <diffuse>0.0 0.0 1.0 0.8</diffuse>
+                <specular>0.0 0.0 1.0 0.8</specular>
+                <emissive>0.1 0.4 1.0 1</emissive>
+            </material>
+        </visual>
+    </gazebo>
+
+    <gazebo reference='eye'>
+        <visual>
+            <material>
+                <ambient>0.0 0.0 1.0 0.8</ambient>
+                <diffuse>0.0 0.0 1.0 0.8</diffuse>
+                <specular>0.0 0.0 1.0 0.8</specular>
+            </material>
+        </visual>
+        <sensor name="camera" type="camera">
+            <pose relative_to="eye">0 0 0 0 -1.5707 0</pose>
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+            <update_rate>30</update_rate>
+            <topic>camera/image_raw</topic>
+            <gz_frame_id>eye</gz_frame_id>
+            <camera name="intel_realsense_r200">
+                <camera_info_topic>camera/camera_info</camera_info_topic>
+                <horizontal_fov>1.02974</horizontal_fov>
+                <image>
+                    <width>1920</width>
+                    <height>1080</height>
+                    <format>R8G8B8</format>
+                </image>
+                <clip>
+                    <near>0.02</near>
+                    <far>300</far>
+                </clip>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.007</stddev>
+                </noise>
+            </camera>
+        </sensor>
+    </gazebo>
+    
+    <gazebo reference='lidar_base'>
+        <visual>
+            <material>
+                <ambient>1.0 1.0 1.0 1</ambient>
+                <diffuse>1.0 1.0 1.0 1</diffuse>
+                <specular>1.0 1.0 1.0 1</specular>
+                <emissive>0.4 0.4 0.4 1</emissive>
+            </material>
+        </visual>
+    </gazebo>
+
+    <gazebo reference='lidar'>
+        <visual>
+            <material>
+                <ambient>0.0 0.0 1.0 0.8</ambient>
+                <diffuse>0.0 0.0 1.0 0.8</diffuse>
+                <specular>0.0 0.0 1.0 0.8</specular>
+                <emissive>0.1 0.4 1.0 1</emissive>
+            </material>
+        </visual>
+        <sensor name='laser' type='gpu_lidar'>
+            <always_on>true</always_on>
+            <visualize>true</visualize>
+            <pose>0 0 0 0 0 0</pose>
+            <topic>scan</topic>
+            <update_rate>10</update_rate>
+            <lidar>
+                <scan>
+                    <horizontal>
+                        <samples>360</samples>
+                        <resolution>1.000000</resolution>
+                        <min_angle>-3.14</min_angle>
+                        <max_angle>3.14</max_angle>
+                    </horizontal>
+                </scan>
+                <range>
+                    <min>0.3</min>
+                    <max>12</max>
+                    <resolution>0.015000</resolution>
+                </range>
+                <noise>
+                    <type>gaussian</type>
+                    <mean>0.0</mean>
+                    <stddev>0.01</stddev>
+                </noise>
+            </lidar>
+        </sensor>
+    </gazebo>
+
+    <gazebo reference='lidar_base'>
+        <visual>
+            <material>
+                <ambient>1.0 1.0 1.0 1</ambient>
+                <diffuse>1.0 1.0 1.0 1</diffuse>
+                <specular>1.0 1.0 1.0 1</specular>
+                <emissive>0.4 0.4 0.4 1</emissive>
+            </material>
+        </visual>
+    </gazebo>
+
+    <gazebo>
+        <plugin
+            filename="ignition-gazebo-navsat-system"
+            name="ignition::gazebo::systems::NavSat">
+        </plugin>
+        
+        <!-- <plugin
+            filename="libignition-gazebo-diff-drive-system.so"
+            name="ignition::gazebo::systems::DiffDrive">
+            <left_joint>left_wheel_back_joint</left_joint>
+            <right_joint>right_wheel_back_joint</right_joint>
+            <wheel_separation>1.15</wheel_separation>
+            <wheel_radius>0.1651</wheel_radius>
+            <publish_odom>false</publish_odom>
+            <enable_odom_tf>false</enable_odom_tf>
+            <odom_publish_frequency>50</odom_publish_frequency>
+            <odom_topic>/xacro/rover/odometry</odom_topic> 
+            <topic>/xacro/rover/cmd_vel</topic>
+            <frame_id>odom</frame_id> 
+            <tf_topic>/xacro/rover/pose</tf_topic>
+            <child_frame_id>rover</child_frame_id> 
+        </plugin> -->
+
+        <!-- <plugin
+            filename="gz-sim-joint-state-publisher-system"
+            name="gz::sim::systems::JointStatePublisher">
+            <topic>/xacro/rover/joint_state</topic>
+        </plugin> -->
+
+        <plugin
+            filename="gz-sim-pose-publisher-system"
+            name="gz::sim::systems::PosePublisher">
+            <publish_link_pose>true</publish_link_pose>
+            <use_pose_vector_msg>true</use_pose_vector_msg>
+            <static_publisher>true</static_publisher>
+            <static_update_frequency>1</static_update_frequency>
+        </plugin>
+
+        <plugin
+            filename="gz-sim-sensors-system"
+            name="gz::sim::systems::Sensors">
+            <render_engine>ogre2</render_engine>
+        </plugin>
+
+        <plugin 
+            filename="libignition-gazebo-imu-system.so" 
+            name="ignition::gazebo::systems::Imu">
+        </plugin>
+    </gazebo>
+
+    <gazebo>
+        <plugin name="ign_ros2_control::IgnitionROS2ControlPlugin" filename="ign_ros2_control-system">
+            <parameters>$(find rover_controllerler)/config/diff_drive.yaml</parameters>
+        </plugin>
+    </gazebo>
+</robot>

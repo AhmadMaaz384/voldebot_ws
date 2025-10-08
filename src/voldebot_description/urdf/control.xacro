@@ -1,0 +1,27 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro">
+
+    <ros2_control name="VoldebotController" type="system">
+        <hardware>
+            <plugin>voldebot_controller/VoldebotControllerHardware</plugin>
+            <param name="left_wheel_name">left_wheel_back_joint</param>
+            <param name="right_wheel_name">right_wheel_back_joint</param>
+            <param name="device">/dev/ttyUSB0</param>
+            <param name="baud_rate">115200</param>
+            <param name="timeout_ms">1000</param>
+            <!-- <param name="pid_p">20</param>
+            <param name="pid_i">12</param>
+            <param name="pid_d">0</param> -->
+        </hardware>
+        <joint name="left_wheel_back_joint">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+        <joint name="right_wheel_back_joint">
+            <command_interface name="velocity"/>
+            <state_interface name="position"/>
+            <state_interface name="velocity"/>
+        </joint>
+    </ros2_control>
+</robot>
